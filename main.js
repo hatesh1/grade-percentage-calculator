@@ -47,45 +47,53 @@
 
 
 function calculateGrade() {
-    let totalMarks = parseFloat(prompt("Enter total marks:"));
-    let obtMarks = parseFloat(prompt("Enter obtained marks:"));
+    // let totalMarks = parseFloat(prompt("Enter total marks:"));
+    // let obtMarks = parseFloat(prompt("Enter obtained marks:"));
+
+    let totalMarks = Number(document.getElementById("total").value);
+    let obtMarks = Number(document.getElementById("obtained").value);
+
+     // Grade variable
+    let grade = "";
 
     // Validation
     if (isNaN(totalMarks) || isNaN(obtMarks) || totalMarks <= 0 || obtMarks < 0 || obtMarks > totalMarks) {
-        alert("Invalid input! Please enter correct marks.");
+        // alert("Invalid input! Please enter correct marks.");
+        document.getElementById("output").innerText = "❌ Invalid input! Please enter correct marks.";
         return;
     }
+
+   
 
     // Calculate percentage
     let percentage = (obtMarks / totalMarks) * 100;
 
-    // Grade variable
-    let grade = "";
-
     if (percentage >= 80) {
-        grade = "A+ Grade";
+        grade = "A+ Grade 🏆";
     }
     else if (percentage >= 70) {
-        grade = "A Grade";
+        grade = "A Grade ⭐";
     }
     else if (percentage >= 60) {
-        grade = "B Grade";
+        grade = "B Grade 👍";
     }
     else if (percentage >= 50) {
-        grade = "C Grade";
+        grade = "C Grade 🙂";
     }
     else if (percentage >= 40) {
-        grade = "D Grade";
+        grade = "D Grade 😕";
     }
     else if (percentage >= 33) {
-        grade = "E Grade";
+        grade = "E Grade 😟";
     }
     else {
-        grade = "Failed";
+        grade = "Failed 😢";
     }
 
     // Output
-    alert(`Your Percentage: ${percentage.toFixed(2)}%\nYour Grade: ${grade}`);
+    // alert(`Your Percentage: ${percentage.toFixed(2)}%\nYour Grade: ${grade}`);
+    document.getElementById("output").innerText =
+        `Your Percentage: ${percentage.toFixed(2)}%\nYour Grade: ${grade}`;
 }
 
 

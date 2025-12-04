@@ -3,15 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS Grade Calculator</title>
+    <title>Grade Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
-        <h1>Grade Calculator</h1>
-        <p>Click the button to calculate your average grade.</p>
+        <h1>🎓 Grade Calculator</h1>
+
+        <div class="input-group">
+        <input type="number" placeholder="Enter Total Marks" id="total">
+        <input type="number" placeholder="Enter Obtained Marks" id="obtained">
+        </div>
+
+        <!-- <p>Click the button to calculate your average grade.</p> -->
+
         <button onclick="calculateGrade()">Calculate Grade</button>
+
+
+        <p id="output"></p>
     </div>
 
 
